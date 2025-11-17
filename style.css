@@ -1,0 +1,750 @@
+body {
+    font-family: Arial, sans-serif;
+    background: url('image/amazone.jpg.png') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Loading Screen */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #009e60 0%, #fcd116 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.loading-content {
+    text-align: center;
+    color: white;
+    animation: pulse 2s infinite;
+}
+
+.loading-logo {
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    animation: beat 1.5s ease-in-out infinite;
+}
+
+.loading-logo .bj {
+    color: #fcd116;
+}
+
+.loading-legend {
+    font-size: 18px;
+    max-width: 400px;
+    line-height: 1.4;
+    opacity: 0.9;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(1.2); }
+    75% { transform: scale(1.1); }
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.container {
+    width: 90%;
+    max-width: 450px;
+    margin: 40px 20px 0 20px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+    animation: fade 0.6s ease-in-out;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.logo {
+    text-align: center;
+    font-size: 32px;
+    color: #009e60; /* Green from Benin flag */
+    font-weight: bold;
+    margin-bottom: -5px;
+}
+
+.logo .bj {
+    color: #fcd116; /* Yellow from Benin flag */
+}
+
+.subtitle {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #555;
+    font-size: 14px;
+}
+
+.theme-toggle {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.theme-toggle button {
+    background: #1e3a8a;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.theme-toggle button:hover {
+    background: #1e40af;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.input-group i {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #1e3a8a;
+    font-size: 18px;
+}
+
+.input-group label {
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+    margin-left: 30px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 12px 12px 40px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: #1e3a8a;
+    box-shadow: 0 0 5px rgba(30, 58, 138, 0.3);
+    outline: none;
+}
+
+.input-group:hover {
+    transform: translateY(-2px);
+    transition: transform 0.2s ease;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #1e3a8a;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background: #1e40af;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.result {
+    margin-top: 20px;
+    padding: 20px;
+    background: #eef2ff;
+    border-radius: 12px;
+    display: none;
+    animation: slideIn 0.5s ease-out;
+}
+
+.advice {
+    margin-top: 15px;
+    padding: 15px;
+    background: #dbeafe;
+    border-radius: 8px;
+    border-left: 4px solid #1e3a8a;
+}
+
+@keyframes slideIn {
+    from {opacity: 0; transform: translateY(-10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Dark Mode */
+body.dark-mode {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.8) 100%), url('image/amazone.jpg.png') no-repeat center center fixed;
+    background-size: cover;
+    color: #e2e8f0;
+}
+
+body.dark-mode .container {
+    background: #1e293b;
+    color: #e2e8f0;
+}
+
+body.dark-mode .input-group input {
+    background: #334155;
+    color: #e2e8f0;
+    border-color: #475569;
+}
+
+body.dark-mode .input-group input:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 5px rgba(96, 165, 250, 0.3);
+}
+
+body.dark-mode .result {
+    background: #334155;
+}
+
+body.dark-mode .advice {
+    background: #475569;
+    border-left-color: #60a5fa;
+}
+
+body.dark-mode .theme-toggle button {
+    background: #475569;
+}
+
+body.dark-mode .theme-toggle button:hover {
+    background: #64748b;
+}
+
+.export-buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.export-buttons button {
+    background: #10b981;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.export-buttons button:hover {
+    background: #059669;
+}
+
+.export-buttons button:nth-child(2) {
+    background: #f59e0b;
+}
+
+.export-buttons button:nth-child(2):hover {
+    background: #d97706;
+}
+
+/* Main Navigation Tabs */
+.main-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.main-tab {
+    padding: 12px 20px;
+    background: #e2e8f0;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #475569;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.main-tab.active {
+    background: #1e3a8a;
+    color: white;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+}
+
+.main-tab:hover {
+    background: #cbd5e1;
+    transform: translateY(-2px);
+}
+
+.main-tab.active:hover {
+    background: #1e40af;
+}
+
+/* Section Management */
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+/* Section Informations Bénin */
+.benin-info-section {
+    padding: 25px;
+    background: #f8fafc;
+    border-radius: 15px;
+    border: 1px solid #e2e8f0;
+}
+
+.benin-info-section h3 {
+    color: #1e3a8a;
+    margin-bottom: 20px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.info-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.info-tab {
+    padding: 10px 15px;
+    background: #e2e8f0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #475569;
+    transition: all 0.3s ease;
+}
+
+.info-tab.active {
+    background: #1e3a8a;
+    color: white;
+}
+
+.info-tab:hover {
+    background: #cbd5e1;
+}
+
+.benin-info-content {
+    min-height: 200px;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.loading {
+    text-align: center;
+    color: #64748b;
+    font-style: italic;
+}
+
+.info-item {
+    margin-bottom: 15px;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border-left: 4px solid #1e3a8a;
+}
+
+.info-item h4 {
+    margin: 0 0 8px 0;
+    color: #1e3a8a;
+    font-size: 16px;
+}
+
+.info-item p {
+    margin: 0;
+    color: #475569;
+    line-height: 1.5;
+}
+
+.price-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price-info .price {
+    font-weight: bold;
+    color: #ea580c;
+}
+
+.price-trend {
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: white;
+}
+
+.price-trend.up {
+    background: #ef4444;
+}
+
+.price-trend.down {
+    background: #10b981;
+}
+
+.price-trend.stable {
+    background: #6b7280;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .container {
+        width: 90%;
+        margin: 40px 5% 0 5%;
+    }
+}
+
+@media (max-width: 1024px) {
+    .container {
+        width: 95%;
+        margin: 30px auto;
+    }
+
+    .logo {
+        font-size: 30px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .main-tabs {
+        gap: 5px;
+    }
+
+    .main-tab {
+        padding: 10px 15px;
+        font-size: 15px;
+    }
+
+    .input-group input {
+        padding: 11px 12px 11px 40px;
+    }
+
+    button {
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    .result {
+        padding: 18px;
+    }
+
+    #budget-chart {
+        width: 100% !important;
+        height: 280px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+        padding: 20px;
+        margin: 20px auto;
+    }
+
+    .logo {
+        font-size: 28px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    .main-tabs {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .main-tab {
+        padding: 12px 20px;
+        font-size: 16px;
+    }
+
+    .input-group input {
+        padding: 10px 10px 10px 40px;
+    }
+
+    button {
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    .result {
+        padding: 15px;
+    }
+
+    .export-buttons {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .export-buttons button {
+        width: 100%;
+    }
+
+    #budget-chart {
+        width: 100% !important;
+        height: 250px !important;
+    }
+
+    .benin-info-section {
+        padding: 20px;
+    }
+
+    .info-tabs {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .info-tab {
+        padding: 12px 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 98%;
+        padding: 15px;
+        margin: 10px auto;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+    }
+
+    .theme-toggle {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .main-tabs {
+        gap: 5px;
+    }
+
+    .main-tab {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+
+    .input-group input {
+        padding: 8px 8px 8px 35px;
+        font-size: 14px;
+    }
+
+    .input-group label {
+        font-size: 14px;
+        margin-left: 25px;
+    }
+
+    .input-group i {
+        font-size: 16px;
+    }
+
+    button {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .result {
+        padding: 10px;
+    }
+
+    .advice {
+        padding: 12px;
+    }
+
+    .export-buttons button {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    #budget-chart {
+        width: 100% !important;
+        height: 200px !important;
+    }
+
+    .benin-info-section {
+        padding: 15px;
+    }
+
+    .benin-info-content {
+        padding: 15px;
+    }
+
+    .info-item {
+        padding: 12px;
+    }
+
+    .info-item h4 {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 100%;
+        padding: 2px;
+        margin: 1px auto;
+        border-radius: 8px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .subtitle {
+        font-size: 8px;
+    }
+
+    .main-tab {
+        padding: 3px 6px;
+        font-size: 10px;
+    }
+
+    .input-group input {
+        padding: 2px 2px 2px 18px;
+        font-size: 10px;
+    }
+
+    .input-group label {
+        font-size: 10px;
+        margin-left: 8px;
+    }
+
+    .input-group i {
+        font-size: 9px;
+        left: 3px;
+    }
+
+    button {
+        padding: 3px;
+        font-size: 10px;
+    }
+
+    .result {
+        padding: 3px;
+    }
+
+    .advice {
+        padding: 5px;
+        font-size: 11px;
+    }
+
+    .export-buttons button {
+        padding: 3px 5px;
+        font-size: 8px;
+    }
+
+    #budget-chart {
+        width: 100% !important;
+        height: 120px !important;
+    }
+
+    .benin-info-section h3 {
+        font-size: 13px;
+    }
+
+    .info-tab {
+        padding: 5px 7px;
+        font-size: 10px;
+    }
+
+    .info-item h4 {
+        font-size: 11px;
+    }
+
+    .info-item p {
+        font-size: 11px;
+    }
+}
+
+/* Footer Styles */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-size: 14px;
+    margin-top: 40px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    margin: 40px 20px 20px 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+body.dark-mode footer {
+    background: rgba(30, 41, 59, 0.8);
+    color: #cbd5e1;
+}
+
+@media (max-width: 768px) {
+    footer {
+        margin: 20px 10px 10px 10px;
+        padding: 15px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    footer {
+        margin: 10px 5px 5px 5px;
+        padding: 10px;
+        font-size: 11px;
+    }
+}

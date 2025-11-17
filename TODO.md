@@ -1,0 +1,26 @@
+# Liste des tâches pour améliorer le code
+
+- [x] Créer index.html : Ajouter la structure HTML avec un formulaire contenant des champs d'entrée (montant principal, taux d'intérêt, durée), un bouton et une section de résultat, en utilisant les classes CSS existantes.
+- [x] Créer script.js : Ajouter la logique JavaScript pour gérer le clic sur le bouton, effectuer un calcul d'intérêt simple et afficher le résultat.
+- [x] Tester l'application : Ouvrir index.html dans un navigateur pour vérifier le fonctionnement et l'apparence.
+- [x] Modifier script.js : Changer la devise de € à FCFA.
+- [x] Améliorer style.css : Ajouter des animations, un canvas animé inspiré du thème financier, et améliorer la réactivité (responsive design).
+- [x] Tester les améliorations : Vérifier le fonctionnement avec FCFA, les nouvelles animations et la réactivité.
+- [x] Transformer en calculateur de budget étudiant : Modifier index.html pour les champs de dépenses (Loyer, Transport, Nourriture, Internet, Eau/Électricité, Divers).
+- [x] Mettre à jour script.js : Calculer le budget mensuel total et afficher des conseils.
+- [x] Tester le nouveau calculateur : Vérifier les calculs et les conseils.
+- [x] Ajouter des graphiques : Intégrer Chart.js pour afficher un graphique en camembert de la répartition du budget.
+- [x] Mode sombre : Ajouter un bouton pour basculer entre mode clair et sombre.
+- [x] Icônes : Intégrer Font Awesome et ajouter des icônes aux champs de dépense.
+- [x] Tester les nouvelles fonctionnalités : Vérifier les graphiques, le mode sombre et les icônes.
+- [x] Animations interactives : Ajouter confettis pour budget maîtrisé et animations au survol.
+- [x] Fonctionnalités avancées : Ajouter revenu mensuel, calcul d'épargne, objectifs d'épargne.
+- [x] Export des résultats : Permettre export en PDF ou image.
+- [x] Tester les nouvelles fonctionnalités avancées.
+- [x] Conseils plus personnalisés : Basés sur les catégories (ex: transport élevé, vélo ou covoiturage).
+- [x] Responsive amélioré : Optimiser pour tablettes avec layouts adaptatifs.
+- [x] Stockage local : Sauvegarder les budgets dans localStorage.
+- [x] Tester les nouvelles améliorations.
+- [x] Thème Bénin : Ajouter des couleurs du drapeau béninois (vert, jaune, rouge) ou des éléments culturels comme des motifs africains.
+- [x] Notifications : Ajouter des toasts pour confirmer les actions (ex: "Budget calculé avec succès", "Export réussi").
+- [x] Mode hors ligne : Rendre l'app fonctionnelle sans connexion (PWA) en ajoutant un service worker.

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#009e60">
+    <meta name="description" content="Calculateur de budget étudiant pour les étudiants béninois">
+    <link rel="manifest" href="manifest.json">
+    <title>StudiiCash BJ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+</head>
+<body>
+    <canvas id="background-canvas"></canvas>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">Studii<span class="bj">Cash</span> BJ</div>
+            <div class="loading-legend">Calculateur de budget étudiant pour les étudiants béninois - Gérer votre argent comme un roi du Bénin !</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="logo">Studii<span class="bj">Cash</span> BJ</div>
+        <div class="subtitle">Calculateur de budget étudiant (spécial Bénin)</div>
+        <div class="theme-toggle">
+            <button id="theme-toggle-btn"><i class="fas fa-moon"></i> Mode Sombre</button>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="main-tabs">
+            <button class="main-tab active" data-section="calculator"><i class="fas fa-calculator"></i> Calculateur</button>
+            <button class="main-tab" data-section="info"><i class="fas fa-info-circle"></i> Infos Bénin</button>
+        </div>
+
+        <!-- Calculator Section -->
+        <div id="calculator-section" class="section active">
+            <form id="budget-form">
+                <div class="input-group">
+                    <i class="fas fa-home"></i>
+                    <label for="loyer">Loyer (FCFA)</label>
+                    <input type="number" id="loyer" placeholder="Entrez le montant du loyer" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-bus"></i>
+                    <label for="transport">Transport (ZEM ou Bus) (FCFA)</label>
+                    <input type="number" id="transport" placeholder="Entrez le montant du transport" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-utensils"></i>
+                    <label for="nourriture">Nourriture (FCFA)</label>
+                    <input type="number" id="nourriture" placeholder="Entrez le montant de la nourriture" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-wifi"></i>
+                    <label for="internet">Internet (FCFA)</label>
+                    <input type="number" id="internet" placeholder="Entrez le montant d'Internet" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-bolt"></i>
+                    <label for="eau-electricite">Eau / Électricité (FCFA)</label>
+                    <input type="number" id="eau-electricite" placeholder="Entrez le montant d'eau/électricité" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-shopping-cart"></i>
+                    <label for="divers">Divers (FCFA)</label>
+                    <input type="number" id="divers" placeholder="Entrez les dépenses diverses" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <label for="revenu">Revenu mensuel (FCFA)</label>
+                    <input type="number" id="revenu" placeholder="Entrez votre revenu mensuel" required>
+                </div>
+
+                <button type="submit">Calculer le budget</button>
+                <button type="button" id="reset-btn" style="background: #6b7280; margin-top: 10px;">Réinitialiser</button>
+            </form>
+            <div class="result" id="result">
+                <p id="result-text"></p>
+                <div id="advice" class="advice"></div>
+                <canvas id="budget-chart" width="300" height="300"></canvas>
+                <div class="export-buttons">
+                    <button id="export-pdf"><i class="fas fa-file-pdf"></i> Exporter en PDF</button>
+                    <button id="export-image"><i class="fas fa-image"></i> Exporter en Image</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Infos Bénin Section -->
+        <div id="info-section" class="section">
+            <div class="benin-info-section">
+                <h3><i class="fas fa-info-circle"></i> Informations Utiles Bénin</h3>
+                <div class="info-tabs">
+                    <button class="info-tab active" data-tab="prices">Prix Marchés</button>
+                    <button class="info-tab" data-tab="scholarships">Bourses</button>
+                    <button class="info-tab" data-tab="jobs">Petits Boulots</button>
+                    <button class="info-tab" data-tab="news">Actualités</button>
+                </div>
+                <div id="benin-info-content" class="benin-info-content">
+                    <div class="loading">Chargement des informations...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="text-align: center; padding: 20px; color: #666; font-size: 14px; margin-top: 40px;">
+        © 2025 StudiiCash BJ. Tous droits réservés.
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
